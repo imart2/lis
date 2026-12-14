@@ -1,8 +1,6 @@
-from bisect import*
-from glob import*
-f,=glob('/input/*')
-o=open('/output/'+f[7:-2]+'out','w')
-for v in[*open(f)][2::2]:
- d=[]
- for x in map(int,v.split()):i=bisect(d,x-1);d[i:i+1]=[x]
- print(len(d),file=o)
+import bisect, glob
+a, = glob.glob('/input/*')
+for line in list(open(a))[2::2]:
+    d = []
+    for line in map(int, line.split()):d[(x:=bisect.bisect(d, line-1)):x + 1] = line,
+    print(len(d), file = open(a.replace('in', 'out'), 'a'))
